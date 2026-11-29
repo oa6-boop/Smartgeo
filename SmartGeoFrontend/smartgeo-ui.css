@@ -1,0 +1,610 @@
+/* =================================================
+   SMARTGEO - CUSTOM DESIGN SYSTEM
+   ================================================= */
+
+:root {
+    --ui-night: #10192E;
+    --ui-primary: #6254D9;
+    --ui-primary-dark: #5143C5;
+    --ui-signal: #80D9FF;
+    --ui-bg: #F2F4FA;
+    --ui-white: #FFFFFF;
+    --ui-text: #182238;
+    --ui-muted: #53617B;
+    --ui-line: #DDE3EF;
+    --ui-soft: #EEECFF;
+
+    --bg: var(--ui-bg);
+    --surface: var(--ui-white);
+    --ink: var(--ui-text);
+    --muted: var(--ui-muted);
+    --accent: var(--ui-primary);
+    --line: var(--ui-line);
+    --sidebar: var(--ui-night);
+}
+
+/* GLOBAL */
+
+body,
+body.sg-admin {
+    --sg-navy: #10192E;
+    --sg-navy-soft: #29334F;
+    --sg-blue: #6254D9;
+    --sg-blue-light: #EEECFF;
+    --sg-background: #F2F4FA;
+    --sg-surface: #FFFFFF;
+    --sg-text: #182238;
+    --sg-muted: #53617B;
+    --sg-border: #DDE3EF;
+
+    background: var(--ui-bg);
+    color: var(--ui-text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    transition:
+        background-color .18s ease,
+        color .18s ease,
+        box-shadow .18s ease,
+        transform .18s ease;
+}
+
+button:not(:disabled):active {
+    transform: scale(.97);
+}
+
+:focus-visible {
+    outline: 3px solid var(--ui-primary);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+/* SIDEBAR ADMIN ET USER */
+
+body.sg-admin .sg-sidebar,
+body .sidebar {
+    background:
+        radial-gradient(
+            ellipse at 0% 0%,
+            #37346D 0%,
+            transparent 50%
+        ),
+        #10192E;
+
+    border-right: 1px solid #303C59;
+    color: #D9E0F1;
+}
+
+body.sg-admin .sg-brand {
+    padding-bottom: 32px;
+}
+
+body.sg-admin .sg-brand-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: linear-gradient(145deg,#786CEE,#5143C5);
+    color: white;
+    box-shadow: 0 0 0 4px #FFFFFF12;
+}
+
+body.sg-admin .sg-brand strong,
+body .sidebar .brand {
+    font-size: 24px;
+    letter-spacing: -.8px;
+    font-weight: 750;
+    color: white;
+}
+
+body.sg-admin .sg-brand span {
+    font-size: 11px;
+    color: #B9B1FF;
+}
+
+body.sg-admin .sg-nav-caption,
+body .sidebar-label {
+    color: #BBC6DE;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+body.sg-admin .admin-nav button,
+body .sidebar nav button {
+    position: relative;
+    min-height: 47px;
+    border-radius: 8px;
+    color: #D5DCF0;
+    font-weight: 600;
+}
+
+body.sg-admin .admin-nav button:hover,
+body .sidebar nav button:hover {
+    color: white;
+    background: #FFFFFF12;
+}
+
+body.sg-admin .admin-nav button.active,
+body .sidebar nav button.active {
+    color: white;
+    background: #6254D938;
+    box-shadow: inset 3px 0 #B9B1FF;
+}
+
+body.sg-admin .sg-nav-icon {
+    color: #B9B1FF;
+    font-size: 19px;
+}
+
+body.sg-admin .sg-sidebar-bottom {
+    border-top: 1px solid #FFFFFF20;
+    padding-top: 20px;
+}
+
+/* HEADER */
+
+body.sg-admin .sg-topbar {
+    background: white;
+    color: var(--ui-text);
+    box-shadow: none;
+    border-bottom: 1px solid var(--ui-line);
+}
+
+body.sg-admin .sg-topbar h1,
+body .main .topbar h1 {
+    font-size: clamp(25px,3vw,34px);
+    font-weight: 750;
+    letter-spacing: -1px;
+    color: var(--ui-night);
+}
+
+body .main .topbar {
+    background: transparent;
+    color: var(--ui-text);
+    border-bottom: 1px solid var(--ui-line);
+    padding-bottom: 20px;
+}
+
+body.sg-admin .sg-eyebrow {
+    color: var(--ui-primary);
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+body.sg-admin .sg-subtitle,
+body .main .topbar p {
+    color: var(--ui-muted);
+}
+
+body.sg-admin .sg-admin-avatar,
+body.sg-admin .sg-contact-avatar,
+body .user-badge {
+    background: var(--ui-soft);
+    color: var(--ui-primary-dark);
+    border-radius: 10px;
+}
+
+body.sg-admin .logout {
+    color: #A82B4B;
+    background: #FFF0F3;
+    border: 1px solid #F2CFD8;
+    border-radius: 9px;
+}
+
+body.sg-admin .logout:hover {
+    background: #FBDCE5;
+}
+
+body .sidebar .logout {
+    color: #FFD4DF;
+    border: 1px solid #FFFFFF15;
+}
+
+body .sidebar .logout:hover {
+    background: #FFFFFF12;
+}
+
+body > .topbar {
+    background: var(--ui-night);
+}
+
+/* PANELS ET CARTES */
+
+body.sg-admin .panel,
+body .panel,
+body .card,
+body .stat {
+    background: white;
+    border: 1px solid var(--ui-line);
+    border-radius: 13px;
+    box-shadow: 0 4px 18px #10192E08;
+}
+
+body.sg-admin .panel h2,
+body .panel h2,
+body .card h2 {
+    color: var(--ui-text);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -.35px;
+}
+
+body.sg-admin .admin-stats .panel,
+body .admin-stats .panel,
+body .cards .card,
+body .stat {
+    position: relative;
+    border-top: 3px solid var(--ui-primary);
+
+    background:
+        repeating-radial-gradient(
+            circle at 110% 110%,
+            transparent 0 14px,
+            #6254D90D 15px 16px,
+            transparent 17px 28px
+        ),
+        white;
+}
+
+body.sg-admin .admin-stats .panel strong,
+body .admin-stats .panel strong,
+body .metric {
+    color: var(--ui-primary-dark);
+    font-size: 34px;
+    font-weight: 750;
+    letter-spacing: -1px;
+    font-variant-numeric: tabular-nums;
+}
+
+body .muted,
+body .admin-muted {
+    color: var(--ui-muted);
+}
+
+/* TABLEAUX */
+
+body.sg-admin .table-scroll,
+body .table-scroll,
+body .table-wrap,
+body .table-wrapper {
+    border: 1px solid var(--ui-line);
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+body.sg-admin .admin-table th,
+body .admin-table th,
+body .table-wrap th,
+body .table-wrapper th {
+    background: #F1F0FA;
+    color: #35415D;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .35px;
+    padding: 15px 13px;
+}
+
+body.sg-admin .admin-table td,
+body .admin-table td,
+body .table-wrap td,
+body .table-wrapper td {
+    padding: 14px 13px;
+    border-bottom-color: #E8EBF3;
+}
+
+body .admin-table tbody tr:hover,
+body .table-wrap tbody tr:hover {
+    background: #F7F6FF;
+}
+
+body.sg-admin .admin-badge,
+body .admin-badge,
+body .pill {
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+/* FORMULAIRES */
+
+body.sg-admin .admin-form input,
+body.sg-admin .admin-form select,
+body.sg-admin .admin-form textarea,
+body .admin-form input,
+body .admin-form select,
+body .admin-form textarea,
+body .field,
+body .main input:not([type="checkbox"]):not([type="radio"]),
+body .main select,
+body .main textarea {
+    border: 1px solid #CDD5E5;
+    background: #FAFBFE;
+    color: var(--ui-text);
+    border-radius: 9px;
+}
+
+body.sg-admin .admin-form input:focus,
+body.sg-admin .admin-form select:focus,
+body.sg-admin .admin-form textarea:focus,
+body input:focus,
+body select:focus,
+body textarea:focus {
+    border-color: var(--ui-primary);
+    box-shadow: 0 0 0 3px #6254D915;
+}
+
+body .primary,
+body.sg-admin .panel button:not(.admin-secondary):not(.admin-danger):not(.sg-contact):not(.sg-attach-button):not(.sg-remove-file),
+body .admin-form button[type="submit"],
+body .admin-nav button.active {
+    background-color: var(--ui-primary);
+    color: white;
+    border-radius: 9px;
+}
+
+body .primary:hover,
+body .admin-form button[type="submit"]:hover {
+    background-color: var(--ui-primary-dark);
+}
+
+body.sg-admin .panel button.admin-secondary,
+body .admin-secondary,
+body .secondary {
+    background: var(--ui-soft);
+    color: var(--ui-primary-dark);
+    border-radius: 9px;
+}
+
+body.sg-admin .panel button.admin-danger,
+body .admin-danger,
+body .danger-btn {
+    background: #FFF0F3;
+    color: #A82B4B;
+    border-radius: 9px;
+}
+
+/* ETATS ET NOTIFICATIONS */
+
+body .notice:not(.error-notice),
+body.sg-admin .admin-notice:not(.bad),
+body .admin-notice:not(.bad) {
+    background: var(--ui-soft);
+    color: #453A93;
+    border: 1px solid #D8D2FF;
+    border-radius: 9px;
+}
+
+body .empty,
+body.sg-admin .sg-empty {
+    color: var(--ui-muted);
+    background: #F8F9FD;
+    border-radius: 10px;
+    border: 1px dashed #D0D7E7;
+    padding: 20px;
+}
+
+/* CARTE GPS */
+
+body.sg-admin .admin-map,
+body .admin-map,
+body .leaflet-container {
+    border-radius: 12px;
+    border: 1px solid var(--ui-line);
+}
+
+body .leaflet-popup-content-wrapper {
+    border-radius: 10px;
+    color: var(--ui-text);
+    box-shadow: 0 8px 22px #10192E20;
+}
+
+body .leaflet-control-zoom {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+body .leaflet-control-zoom a {
+    color: var(--ui-night);
+}
+
+body .map-note {
+    color: var(--ui-muted);
+}
+
+/* MESSAGERIE ADMIN */
+
+body.sg-admin .sg-modern-messenger,
+body.sg-admin .sg-messenger {
+    background: white;
+    border: 1px solid var(--ui-line);
+    border-radius: 13px;
+}
+
+body.sg-admin .sg-modern-messenger .sg-contacts,
+body.sg-admin .sg-contacts {
+    background: #F5F6FC;
+    border-color: var(--ui-line);
+}
+
+body.sg-admin .sg-modern-messenger .sg-contact.active,
+body.sg-admin .sg-contact.active {
+    background: var(--ui-soft);
+    color: var(--ui-primary-dark);
+    box-shadow: inset 3px 0 var(--ui-primary);
+}
+
+body.sg-admin .sg-modern-messenger .sg-thread,
+body.sg-admin .sg-thread {
+    background: #F2F4FA;
+}
+
+body.sg-admin .sg-chat-eyebrow {
+    color: var(--ui-primary);
+}
+
+body.sg-admin .sg-modern-messenger .sg-bubble,
+body.sg-admin .sg-bubble,
+body .message {
+    background: white;
+    color: var(--ui-text);
+    border: 1px solid var(--ui-line);
+    border-radius: 13px 13px 13px 4px;
+}
+
+body.sg-admin .sg-modern-messenger .sg-bubble.mine,
+body.sg-admin .sg-bubble.mine,
+body .message.mine {
+    background: var(--ui-soft);
+    color: #32286D;
+    border: 1px solid #D8D2FF;
+    border-radius: 13px 13px 4px 13px;
+}
+
+body.sg-admin .sg-text-send,
+body.sg-admin .sg-file-send {
+    background: var(--ui-primary);
+    color: white;
+}
+
+body.sg-admin .sg-attach-button,
+body.sg-admin .sg-refresh-btn,
+body.sg-admin .sg-unread-count {
+    background: var(--ui-soft);
+    color: var(--ui-primary-dark);
+}
+
+/* LOGIN ADMIN ET USER */
+
+body.login-body,
+body.login-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+
+    background:
+        repeating-radial-gradient(
+            circle at 15% 35%,
+            transparent 0 32px,
+            #FFFFFF0D 33px 34px,
+            transparent 35px 64px
+        ),
+        radial-gradient(
+            ellipse at 10% 0%,
+            #393273,
+            transparent 70%
+        ),
+        #10192E;
+}
+
+body.login-body .login-card,
+body.login-page .login-card {
+    position: relative;
+    width: min(440px, 100%);
+    padding: clamp(24px,5vw,40px);
+    background: white;
+    border: 1px solid var(--ui-line);
+    border-top: 5px solid var(--ui-primary);
+    border-radius: 17px;
+    box-shadow: 0 20px 70px #00000035;
+    animation: sgLoginEnter .45s ease both;
+}
+
+.login-card .brand.large {
+    color: var(--ui-primary-dark);
+    letter-spacing: -1px;
+}
+
+.login-card h1,
+.login-card h2 {
+    color: var(--ui-night);
+}
+
+.login-card input {
+    background: #FAFBFE;
+    border: 1px solid #CDD5E5;
+    color: var(--ui-text);
+    border-radius: 10px;
+    padding: 13px;
+}
+
+.login-card button {
+    background: var(--ui-primary);
+    color: white;
+    border-radius: 10px;
+    min-height: 48px;
+}
+
+.login-card button:hover {
+    background: var(--ui-primary-dark);
+}
+
+/* ANIMATIONS */
+
+@keyframes sgLoginEnter {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes sgBrandEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+body.sg-admin .sg-brand,
+body .sidebar .brand {
+    animation: sgBrandEnter .35s ease both;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    body.sg-admin .panel,
+    body .panel {
+        padding: 16px;
+    }
+
+    body.sg-admin .admin-stats .panel strong,
+    body .metric {
+        font-size: 27px;
+    }
+
+    body .main .topbar h1,
+    body.sg-admin .sg-topbar h1 {
+        font-size: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

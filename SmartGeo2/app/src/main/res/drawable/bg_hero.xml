@@ -1,12 +1,13 @@
-<shape
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <corners android:radius="26dp" />
+    <item android:drawable="@drawable/sg_hero_base" />
 
-    <gradient
-        android:angle="0"
-        android:startColor="#2949AD"
-        android:endColor="#5271DE" />
+    <item
+        android:drawable="@drawable/sg_radar"
+        android:width="112dp"
+        android:height="112dp"
+        android:gravity="right|center_vertical"
+        android:right="12dp" />
 
-</shape>
+</layer-list>
